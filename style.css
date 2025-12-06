@@ -1,0 +1,122 @@
+/* 1. Global Page Styles */
+body {
+    background-color: #f0f2f5; /* Light gray background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+    display: flex;
+    flex-direction: column; /* Stack items top to bottom */
+    align-items: center;    /* Center items horizontally */
+    padding-top: 50px;
+    margin: 0;
+}
+
+/* 2. The Main Title */
+h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* 3. The Text Area (The Notepad) */
+.js-text {
+    width: 80%;           /* Takes up most of the screen */
+    max-width: 600px;     /* ...but stops getting too wide on big screens */
+    height: 150px;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 15px;  /* Rounded corners */
+    font-size: 18px;
+    line-height: 1.5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Soft shadow */
+    resize: vertical;     /* User can drag to make it taller, not wider */
+    outline: none;
+    margin-bottom: 20px;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+
+.js-text:focus {
+    border-color: #3498db; /* Blue border when clicking inside */
+}
+
+/* 4. Buttons (General Styling) */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 50px; /* Pill shape */
+    cursor: pointer;
+    margin: 5px;
+    transition: transform 0.1s, opacity 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Button Hover Effect */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px); /* Moves up slightly */
+}
+
+/* Button Click Effect */
+button:active {
+    transform: translateY(0);    /* Moves back down */
+}
+
+/* 5. Specific Button Colors */
+.js-start {
+    background-color: #2ecc71; /* Green */
+}
+
+.js-stop {
+    background-color: #e74c3c; /* Red */
+}
+
+.js-note {
+    background-color: #3498db; /* Blue */
+}
+
+/* 6. The Notes Container */
+.js-ul {
+    list-style-type: none; /* Removes the bullet points */
+    padding: 0;
+    width: 80%;
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+/* 7. Individual Note Cards */
+li {
+    background-color: white;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-left: 5px solid #3498db; /* Blue accent line on the left */
+    text-align: left; /* Keep note text readable */
+    font-size: 16px;
+    color: #444;
+    animation: fadeIn 0.5s ease; /* Smooth entrance animation */
+}
+
+/* Simple Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. Mobile Optimization */
+@media (max-width: 600px) {
+    body {
+        padding-top: 20px; /* Less space at the top on mobile */
+    }
+
+    .js-text, .js-ul {
+        width: 90%; /* Wider on mobile (5% margin on sides) */
+    }
+
+    h1 {
+        font-size: 2rem; /* Slightly smaller title */
+    }
+}
